@@ -1,7 +1,7 @@
-# Product Requirements Document (PRD) — Papan Kanban Tugas Mandiri
+﻿# Product Requirements Document (PRD) — Papan Kanban Tugas Mandiri
 
 ## 1. Tujuan Produk
-Membangun aplikasi manajemen tugas praktikum berbasis React untuk mencatat tugas berprioritas, memfilter status pengerjaan, dan menyimpan data secara otomatis di browser.
+Membangun aplikasi manajemen tugas praktikum berbasis React untuk mencatat tugas berprioritas, memfilter status pengerjaan, mencari tugas berdasarkan kata kunci, dan menyimpan data secara otomatis di browser.
 
 ## 2. Pembagian Modul Fitur (Iteratif)
 
@@ -16,6 +16,10 @@ Membangun aplikasi manajemen tugas praktikum berbasis React untuk mencatat tugas
 - Menyediakan 3 tombol filter lokal: `"Semua"`, `"Aktif"`, dan `"Selesai"`.
 - Menampilkan badge warna prioritas (`Tinggi` merah, `Sedang` kuning, `Rendah` hijau).
 - Menampilkan pesan informatif jika daftar tugas pada filter tersebut kosong.
+
+### Iterasi 3: Fitur Pencarian Tugas (`Search Bar` — Tugas 1)
+- Menambahkan input pencarian (`searchQuery`) di `src/components/TaskList.jsx`.
+- Memfilter daftar tugas secara real-time berdasarkan kata kunci pada `task.title` (case-insensitive) yang digabungkan dengan filter status (`Semua`, `Aktif`, `Selesai`).
 
 ## 3. Kontrak Struktur Data (WAJIB DIPATUHI AI & PENGEMBANG)
 State array `tasks` di `src/App.jsx` menyimpan objek dengan kunci persis berikut:
