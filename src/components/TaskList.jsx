@@ -1,19 +1,39 @@
-// src/components/TaskList.jsx (Hasil Vibe Coding Terverifikasi)
+﻿// src/components/TaskList.jsx (Hasil Vibe Coding Terverifikasi + Search Bar)
 import { useState } from 'react';
 
 function TaskList({ tasks, onToggleTask, onDeleteTask }) {
   const [filter, setFilter] = useState('Semua');
+  const [searchQuery, setSearchQuery] = useState('');
+
+  const normalizedQuery = searchQuery.trim().toLowerCase();
 
   const filteredTasks = tasks.filter((task) => {
-    if (filter === 'Aktif') return !task.completed;
-    if (filter === 'Selesai') return task.completed;
-    return true;
+    const matchesStatus =
+      filter === 'Aktif'
+        ? !task.completed
+        : filter === 'Selesai'
+        ? task.completed
+        : true;
+    const matchesQuery =
+      normalizedQuery === '' ||
+      task.title.toLowerCase().includes(normalizedQuery);
+    return matchesStatus && matchesQuery;
   });
 
   const completedCount = tasks.filter((t) => t.completed).length;
 
   return (
     <div>
+      <div className="baris" style={{ marginBottom: '12px' }}>
+        <input
+          className="input"
+          type="text"
+          placeholder="Cari judul tugas..."
+          value={searchQuery}
+          onChange={(e) => setSearchQuery(e.target.value)}
+        />
+      </div>
+
       <div className="baris" style={{ justifyContent: 'space-between', alignItems: 'center' }}>
         <div className="baris">
           {['Semua', 'Aktif', 'Selesai'].map((status) => (
